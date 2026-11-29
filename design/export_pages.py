@@ -30,7 +30,7 @@ wrap_open = body[:body.index('<!-- Header -->')]
 wrap_close = '</div>'
 inner = body[body.index('<!-- Header -->'):body.rindex('</div>')]
 
-names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Gallery + Reviews', 'FAQ', 'Visit + Contact', 'Footer']
+names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Gallery + Reviews', 'FAQ', 'Visit + Contact', 'Partners', 'Footer']
 pos = [inner.index(f'<!-- {n} -->') for n in names] + [len(inner)]
 S = {n: inner[pos[i]:pos[i + 1]] for i, n in enumerate(names)}
 
@@ -81,6 +81,17 @@ home_how = S['How it works']
 home_how = home_how[:home_how.rindex('</div>\n</section>')] + more + '\n</div>\n</section>\n\n'
 
 foot = fix(S['Footer'])
+aside = S['Partners']
+a0 = aside.index('<section id="partners"'); a1 = aside.index('>', a0) + 1
+aside = aside[:a0] + '<aside id="partners" class="partners" aria-label="Our Partners">' + aside[a1:]
+aside = aside[:aside.rindex('</section>')] + '</aside>' + aside[aside.rindex('</section>') + 10:]
+layout_css = ('.layout{display:flex;flex-wrap:wrap;align-items:stretch}'
+              '.main-col{flex:999 1 640px;min-width:0}'
+              '.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}'
+              '.partners-inner{position:sticky;top:24px}'
+              '.main-col>section{padding-left:48px!important;padding-right:48px!important}'
+              '@media (max-width: 979px){.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}'
+              '@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}}')
 pages = {
     'index.html': ('Home', 'Arthur Tailor — Clothing Alterations in White Bear Lake, MN',
                    'Clothing alterations in White Bear Lake, MN. Hems, suits, wedding and prom dresses, zippers and repairs. Walk-ins welcome, free fittings, most work ready within one week.',
@@ -132,11 +143,11 @@ for fn, (active, title, desc, parts) in pages.items():
 <meta property="og:url" content="https://arthurtailor.com/{path}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {helmet.strip()}
-<style>html{{scroll-behavior:smooth}}*{{box-sizing:border-box}}</style>
+<style>html{{scroll-behavior:smooth}}*{{box-sizing:border-box}}{layout_css}</style>
 {'<script type="application/ld+json">' + ld + '</script>' if fn == 'index.html' else ''}
 </head>
 <body>
-{wrap_open}{header(active)}{''.join(parts)}{foot}{wrap_close}
+{wrap_open}{header(active)}<div class="layout">\n<main class="main-col">\n{''.join(parts)}</main>\n{aside}</div>\n{foot}{wrap_close}
 </body>
 </html>
 '''

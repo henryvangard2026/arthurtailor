@@ -22,7 +22,7 @@ summary::-webkit-details-marker{display:none}
 details[open] .faq-plus{transform:rotate(45deg)}
 @media (max-width: 620px){.hero-logo{gap:12px!important;padding:8px 0!important}.hero-logo img{height:120px!important}.hero-logo .w-a{font-size:36px!important}.hero-logo .w-t{font-size:40px!important;letter-spacing:2px!important}.hero-logo .w-g{font-size:20px!important}}
 </style>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}.layout{display:flex;flex-wrap:wrap;align-items:stretch}.main-col{flex:999 1 640px;min-width:0}.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}.partners-inner{position:sticky;top:24px}.main-col>section{padding-left:48px!important;padding-right:48px!important}@media (max-width: 979px){.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}}</style>
 
 </head>
 <body>
@@ -54,6 +54,8 @@ details[open] .faq-plus{transform:rotate(45deg)}
 </div>
 </header>
 
+<div class="layout">
+<main class="main-col">
 <section style="padding: 120px 24px; text-align: center">
 <div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; align-items: center">
 <h1 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 48px; line-height: 1.1; font-weight: 700; color: #14234F">This page doesn&rsquo;t fit.</h1>
@@ -61,6 +63,32 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <a href="/" style="background: #C41A1A; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 4px; font-weight: 600; font-size: 16px">Back to home</a>
 </div>
 </section>
+</main>
+<!-- Partners -->
+<aside id="partners" class="partners" aria-label="Our Partners">
+<div class="partners-inner" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; line-height: 1.2; font-weight: 700; color: #14234F">Our Partners</h2>
+<p style="margin: 0; font-size: 15px; color: #4A4F63">Local businesses we trust, right here at 947 Wildwood Rd.</p>
+</div>
+<div style="background: #F7F5E9; border: 1px solid #E3DFCC; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 24px; font-weight: 700; color: #14234F">Tech ER</h3>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #C41A1A">Tech repair service center — We fix devices fast!!</p>
+<p style="margin: 0; font-size: 15px; color: #4A4F63">Same address as Arthur Tailor. Drop off your alterations and get your devices fixed in one trip.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #14234F; display: flex; flex-direction: column; gap: 4px">
+<li>MacBooks</li>
+<li>Laptops</li>
+<li>Phones</li>
+<li>PS5</li>
+<li>IT services</li>
+</ul>
+<a href="tel:+16513530050" style="background: #14234F; color: #FFFFFF; text-decoration: none; padding: 14px 18px; border-radius: 4px; font-weight: 600; font-size: 15px; text-align: center; margin-top: 4px">Call Tech ER (651) 353-0050</a>
+<a href="mailto:techerwbl@gmail.com" style="font-size: 15px; text-align: center">techerwbl@gmail.com</a>
+</div>
+</div>
+</aside>
+
+</div>
 <!-- Footer -->
 <footer style="background: #14234F; color: #C3CAE0; padding: 48px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px">
@@ -71,10 +99,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <span>(952) 201-7133 · arthurtailorwbl@gmail.com</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start">
-<span style="color: #FFFFFF; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase">Our Partners</span>
-<a href="tel:+16513530050" style="color: #FFFFFF; font-weight: 600; font-size: 16px">Tech ER</a>
-<span>Tech repair service center · (651) 353-0050</span>
-<span style="margin-top: 16px">© 2026 Arthur Tailor. All rights reserved.</span>
+<span>© 2026 Arthur Tailor. All rights reserved.</span>
 </div>
 </div>
 </footer>
