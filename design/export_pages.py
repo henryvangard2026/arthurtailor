@@ -44,20 +44,20 @@ wrap_open = body[:body.index('<!-- Header -->')]
 wrap_close = '</div>'
 inner = body[body.index('<!-- Header -->'):body.rindex('</div>')]
 
-names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Craft', 'FAQ', 'Visit + Contact', 'Partners', 'Footer']
+names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Craft', 'Before After', 'FAQ', 'Visit + Contact', 'Partners', 'Footer']
 pos = [inner.index(f'<!-- {n} -->') for n in names] + [len(inner)]
 S = {n: inner[pos[i]:pos[i + 1]] for i, n in enumerate(names)}
 
 link = 'style="color: #14234F; text-decoration: none; padding: 10px 0{extra}"'
 def nav(active):
     items = [('index.html', 'Home'), ('services.html', 'Services'), ('pricing.html', 'Pricing'),
-             ('faq.html', 'FAQ'), ('contact.html', 'Contact')]
+             ('before-after.html', 'Before & After'), ('faq.html', 'FAQ'), ('contact.html', 'Contact')]
     out = []
     for href, label in items:
         on = label == active
         extra = '; font-weight: 700; border-bottom: 2px solid #C41A1A' if on else ''
         cur = ' aria-current="page"' if on else ''
-        out.append(f'<a href="{href}"{cur} {link.format(extra=extra)}>{label}</a>')
+        out.append(f'<a href="{href}"{cur} {link.format(extra=extra)}>{label.replace("&", "&amp;")}</a>')
     return '\n'.join(out)
 
 hdr = S['Header']
@@ -95,6 +95,30 @@ home_how = S['How it works']
 home_how = home_how[:home_how.rindex('</div>\n</section>')] + more + '\n</div>\n</section>\n\n'
 
 foot = fix(S['Footer'])
+import json as _json
+_gpath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gallery.json')
+_pairs = _json.load(open(_gpath)) if os.path.exists(_gpath) else []
+ba = S['Before After']
+if _pairs:
+    cards = []
+    for g in _pairs:
+        cap = g.get('caption', '')
+        cards.append(f'''<figure style="margin: 0; background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 10px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #E3DFCC">
+<div style="position: relative"><img src="/gallery/{g['before']}" alt="Before: {g['title']}" loading="lazy" style="width: 100%; height: 300px; object-fit: cover; display: block"><span style="position: absolute; top: 10px; left: 10px; background: #14234F; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 4px 8px; border-radius: 3px">Before</span></div>
+<div style="position: relative"><img src="/gallery/{g['after']}" alt="After: {g['title']}" loading="lazy" style="width: 100%; height: 300px; object-fit: cover; display: block"><span style="position: absolute; top: 10px; left: 10px; background: #C41A1A; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 4px 8px; border-radius: 3px">After</span></div>
+</div>
+<figcaption style="padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Libre Caslon Text', Georgia, serif; font-size: 20px; color: #14234F">{g['title']}</strong><span style="font-size: 15px; color: #4A4F63">{cap}</span></figcaption>
+</figure>''')
+    g0 = ba.index('<div class="ba-gallery"')
+    depth, i = 0, g0
+    while True:
+        o = ba.find('<div', i); c = ba.find('</div>', i)
+        if o != -1 and o < c: depth += 1; i = o + 4
+        else:
+            depth -= 1; i = c + 6
+            if depth == 0: break
+    ba = ba[:g0] + '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px">' + '\n'.join(cards) + '</div>' + ba[i:]
 aside = S['Partners']
 a0 = aside.index('<section id="partners"'); a1 = aside.index('>', a0) + 1
 aside = aside[:a0] + '<aside id="partners" class="partners" aria-label="Our Partners">' + aside[a1:]
@@ -119,6 +143,9 @@ pages = {
     'pricing.html': ('Pricing', 'Pricing — Arthur Tailor, White Bear Lake MN',
                      'Starting prices for hems, suit alterations, bridal and prom dresses, zippers and repairs. Free fittings and quotes; most alterations ready within one week.',
                      [to_h1(S['Pricing']), cta]),
+    'before-after.html': ('Before & After', 'Before &amp; After — Arthur Tailor, White Bear Lake MN',
+                 'Before-and-after photos of alterations done at Arthur Tailor in White Bear Lake, MN.',
+                 [to_h1(ba), cta]),
     'faq.html': ('FAQ', 'FAQ — Arthur Tailor, White Bear Lake MN',
                  'Answers about walk-ins, turnaround, fittings, quotes and payment at Arthur Tailor in White Bear Lake, MN.',
                  [to_h1(S['FAQ']), cta]),
@@ -169,10 +196,10 @@ REVEALJS
 </body>
 </html>
 '''
-    for a in ['index.html','services.html','pricing.html','faq.html','contact.html','favicon.svg','man.png','woman.png']:
+    for a in ['index.html','services.html','pricing.html','before-after.html','faq.html','contact.html','favicon.svg','man.png','woman.png']:
         html = html.replace(f'href="{a}', f'href="/{a}').replace(f'src="{a}', f'src="/{a}')
     html = html.replace('href="/index.html#', 'href="/#').replace('href="/index.html"', 'href="/"')
-    for a in ['services','pricing','faq','contact']:
+    for a in ['services','pricing','before-after','faq','contact']:
         html = html.replace(f'href="/{a}.html', f'href="/{a}')
     assert 'href="#services"' not in html and 'href="#visit"' not in html
     html = html.replace('REVEALJS', "<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){var els=[].slice.call(document.querySelectorAll('.main-col > section')).slice(1);if(!('IntersectionObserver' in window)){return;}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){el.classList.add('reveal');io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},2500);});</script>")

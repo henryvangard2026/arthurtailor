@@ -47,3 +47,25 @@ npx wrangler dev
 
 Cloudflare → **Workers & Pages → arthurtailor → Deployments** → pick an earlier version → **Rollback**,
 or `git revert` the bad commit and push.
+
+## Adding before & after photos
+
+1. Put the photos in `public/gallery/` (e.g. `jeans-hem-before.jpg`, `jeans-hem-after.jpg`).
+   Resize to about 1200 px wide first so the page stays fast.
+2. Add an entry to `design/gallery.json`:
+
+```json
+[
+  {"title": "Jeans hem", "before": "jeans-hem-before.jpg", "after": "jeans-hem-after.jpg",
+   "caption": "Shortened 2 inches, original hem kept."}
+]
+```
+
+3. Rebuild and push:
+
+```bash
+python3 design/export_pages.py design/Main.dc.html public
+git add -A && git commit -m "Add before/after photos" && git push
+```
+
+With an empty `gallery.json`, the page shows a "photos are on the way" message.
