@@ -30,14 +30,14 @@ wrap_open = body[:body.index('<!-- Header -->')]
 wrap_close = '</div>'
 inner = body[body.index('<!-- Header -->'):body.rindex('</div>')]
 
-names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Gallery + Reviews', 'FAQ', 'Visit + Contact', 'Tech ER', 'Footer']
+names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Gallery + Reviews', 'FAQ', 'Visit + Contact', 'Footer']
 pos = [inner.index(f'<!-- {n} -->') for n in names] + [len(inner)]
 S = {n: inner[pos[i]:pos[i + 1]] for i, n in enumerate(names)}
 
 link = 'style="color: #14234F; text-decoration: none; padding: 10px 0{extra}"'
 def nav(active):
     items = [('index.html', 'Home'), ('services.html', 'Services'), ('pricing.html', 'Pricing'),
-             ('faq.html', 'FAQ'), ('contact.html', 'Contact'), ('index.html#tech-er', 'Tech ER')]
+             ('faq.html', 'FAQ'), ('contact.html', 'Contact')]
     out = []
     for href, label in items:
         on = label == active
@@ -84,7 +84,7 @@ foot = fix(S['Footer'])
 pages = {
     'index.html': ('Home', 'Arthur Tailor — Clothing Alterations in White Bear Lake, MN',
                    'Clothing alterations in White Bear Lake, MN. Hems, suits, wedding and prom dresses, zippers and repairs. Walk-ins welcome, free fittings, most work ready within one week.',
-                   [fix(S['Hero']), S['Trust strip'], home_how, S['Gallery + Reviews'], cta, fix(S['Tech ER'])]),
+                   [fix(S['Hero']), S['Trust strip'], home_how, S['Gallery + Reviews'], cta]),
     'services.html': ('Services', 'Services — Arthur Tailor, White Bear Lake MN',
                       'Alterations for everyday clothes, suits and formal wear, bridal and prom dresses, zippers and repairs, coats and uniforms in White Bear Lake, MN.',
                       [to_h1(S['Services']), S['How it works'], cta]),
