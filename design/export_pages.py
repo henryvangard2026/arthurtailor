@@ -18,6 +18,9 @@ from urllib.parse import quote_plus as _q
 body = _re.sub(r'<div class="map" data-q="([^"]+)" style="([^"]*)"></div>',
                lambda m: f'<iframe title="Map to Arthur Tailor" src="https://www.google.com/maps?q={_q(m.group(1))}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="{m.group(2)}; border: 0; display: block"></iframe>', body)
 body = body.replace('<header style="', '<header class="site-header" style="', 1)
+body = _re.sub(r'class="bg-photo" data-bg="([^"]+)" style="([^"]*)"',
+               lambda m: f'class="bg-photo" style="{m.group(2)}; background-image: linear-gradient(180deg, rgba(10,16,40,0.15) 0%, rgba(10,16,40,0.88) 100%), url(\'{m.group(1)}\'); background-size: cover; background-position: center"', body)
+assert 'data-bg=' not in body
 assert 'data-bg=' not in body and 'class="map"' not in body
 
 # working quote form (FormSubmit)
@@ -98,13 +101,13 @@ aside = aside[:a0] + '<aside id="partners" class="partners" aria-label="Our Part
 aside = aside[:aside.rindex('</section>')] + '</aside>' + aside[aside.rindex('</section>') + 10:]
 layout_css = ('.layout{display:flex;flex-wrap:wrap;align-items:stretch}'
               '.main-col{flex:999 1 640px;min-width:0}'
-              '.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}'
+              '.partners{flex:1 1 420px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}'
               '.partners-inner{position:sticky;top:124px}'
               '.site-header{position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(20,35,79,0.06)}'
               '.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}'
               '@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}'
               '.main-col>section{padding-left:48px!important;padding-right:48px!important}'
-              '@media (max-width: 979px){.site-header{position:static}.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}'
+              '@media (max-width: 1099px){.site-header{position:static}.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}'
               '@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}.hero-photo h1{font-size:40px!important}.hero-photo>div{padding-top:64px!important;padding-bottom:72px!important}}')
 pages = {
     'index.html': ('Home', 'Arthur Tailor — Clothing Alterations in White Bear Lake, MN',

@@ -23,7 +23,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
 
 </style>
 <script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){var els=[].slice.call(document.querySelectorAll('.main-col > section')).slice(1);if(!('IntersectionObserver' in window)){return;}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){el.classList.add('reveal');io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},2500);});</script>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}.layout{display:flex;flex-wrap:wrap;align-items:stretch}.main-col{flex:999 1 640px;min-width:0}.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}.partners-inner{position:sticky;top:124px}.site-header{position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(20,35,79,0.06)}.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}.main-col>section{padding-left:48px!important;padding-right:48px!important}@media (max-width: 979px){.site-header{position:static}.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}.hero-photo h1{font-size:40px!important}.hero-photo>div{padding-top:64px!important;padding-bottom:72px!important}}</style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}.layout{display:flex;flex-wrap:wrap;align-items:stretch}.main-col{flex:999 1 640px;min-width:0}.partners{flex:1 1 420px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}.partners-inner{position:sticky;top:124px}.site-header{position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(20,35,79,0.06)}.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}.main-col>section{padding-left:48px!important;padding-right:48px!important}@media (max-width: 1099px){.site-header{position:static}.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}.hero-photo h1{font-size:40px!important}.hero-photo>div{padding-top:64px!important;padding-bottom:72px!important}}</style>
 
 </head>
 <body>
@@ -131,23 +131,38 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <aside id="partners" class="partners" aria-label="Our Partners">
 <div class="partners-inner" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; line-height: 1.2; font-weight: 700; color: #14234F">Our Partners</h2>
-<p style="margin: 0; font-size: 15px; color: #4A4F63">Local businesses we trust, right here at 947 Wildwood Rd.</p>
+<p style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #C41A1A; font-weight: 600">Same address · 947 Wildwood Rd</p>
+<h2 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 32px; line-height: 1.15; font-weight: 700; color: #14234F">Our Partners</h2>
+<p style="margin: 0; font-size: 15px; color: #4A4F63">Local businesses we trust, right next door.</p>
 </div>
-<div style="background: #F7F5E9; border: 1px solid #E3DFCC; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 24px; font-weight: 700; color: #14234F">Tech ER</h3>
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #C41A1A">Tech repair service center — We fix devices fast!!</p>
-<p style="margin: 0; font-size: 15px; color: #4A4F63">Same address as Arthur Tailor. Drop off your alterations and get your devices fixed in one trip.</p>
-<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #14234F; display: flex; flex-direction: column; gap: 4px">
-<li>MacBooks</li>
-<li>Laptops</li>
-<li>Phones</li>
-<li>PS5</li>
-<li>IT services</li>
-</ul>
-<a href="tel:+16513530050" style="background: #14234F; color: #FFFFFF; text-decoration: none; padding: 14px 18px; border-radius: 4px; font-weight: 600; font-size: 15px; text-align: center; margin-top: 4px">Call Tech ER (651) 353-0050</a>
-<a href="mailto:techerwbl@gmail.com" style="font-size: 15px; text-align: center">techerwbl@gmail.com</a>
+<article aria-label="Tech ER" style="border: 1px solid #E3DFCC; border-radius: 10px; overflow: hidden; background: #F7F5E9; display: flex; flex-direction: column">
+<div class="bg-photo" style="min-height: 230px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; background-color: #14234F; color: #FFFFFF; background-image: linear-gradient(180deg, rgba(10,16,40,0.15) 0%, rgba(10,16,40,0.88) 100%), url('https://images.pexels.com/photos/6755135/pexels-photo-6755135.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000'); background-size: cover; background-position: center">
+<span style="align-self: flex-start; background: #C41A1A; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Tech repair service center</span>
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 40px; line-height: 1.05; font-weight: 700; color: #FFFFFF">Tech ER</h3>
+<p style="margin: 0; font-size: 18px; font-weight: 600; color: #FFFFFF">We fix devices fast!!</p>
 </div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; color: #4A4F63">Cracked screen, slow laptop, console acting up? Tech ER is right here at the same address as Arthur Tailor — drop off your alterations and get your devices fixed in one trip.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #14234F; font-weight: 700">What they fix</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E3DFCC; border-radius: 6px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #14234F"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C41A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 7c1.5-2 3.5-2.2 4-2-.2 1.6-1.4 3-3 3.2"></path><path d="M16.5 9.5c-1.6-1-3.1-.4-4.5.2-1.4-.6-2.9-1.2-4.5-.2C5.3 10.9 5.6 15 7.6 18c1 1.5 2 2.3 3.1 1.9.6-.2 1-.4 1.3-.4s.7.2 1.3.4c1.1.4 2.1-.4 3.1-1.9.6-.9 1-1.8 1.2-2.7-1.6-.7-2.4-2.3-2.1-3.9.1-.7.5-1.3 1-1.9z"></path></svg>MacBooks</div>
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E3DFCC; border-radius: 6px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #14234F"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C41A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path></svg>Laptops</div>
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E3DFCC; border-radius: 6px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #14234F"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C41A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M11 18.5h2"></path></svg>Phones</div>
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E3DFCC; border-radius: 6px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #14234F"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C41A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 9h10a4 4 0 0 1 4 4l-.6 3.2a2.4 2.4 0 0 1-4.1 1.2L14.5 15h-5l-1.8 2.4a2.4 2.4 0 0 1-4.1-1.2L3 13a4 4 0 0 1 4-4z"></path><path d="M8 11.5v3M6.5 13h3"></path></svg>PS5</div>
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E3DFCC; border-radius: 6px; padding: 10px 12px; font-size: 15px; font-weight: 600; color: #14234F"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C41A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.6 8.6a2.1 2.1 0 0 1-3-3z"></path><path d="M14.7 6.3 17 4a4 4 0 0 1 3 3l-2.3 2.3"></path></svg>IT services</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<img src="https://images.pexels.com/photos/9242893/pexels-photo-9242893.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Hands testing a computer motherboard" loading="lazy" style="width: 100%; height: 130px; border-radius: 6px; background: #E3DFCC; display: block; object-fit: cover">
+<img src="https://images.pexels.com/photos/10699355/pexels-photo-10699355.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Close-up of a circuit board being repaired with precision tools" loading="lazy" style="width: 100%; height: 130px; border-radius: 6px; background: #E3DFCC; display: block; object-fit: cover">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="tel:+16513530050" style="background: #C41A1A; color: #FFFFFF; text-decoration: none; padding: 14px 18px; border-radius: 4px; font-weight: 600; font-size: 16px; text-align: center">Call Tech ER (651) 353-0050</a>
+<a href="mailto:techerwbl@gmail.com" style="border: 2px solid #14234F; color: #14234F; text-decoration: none; padding: 12px 16px; border-radius: 4px; font-weight: 600; font-size: 15px; text-align: center">Email techerwbl@gmail.com</a>
+</div>
+</div>
+</article>
 </div>
 </aside>
 
