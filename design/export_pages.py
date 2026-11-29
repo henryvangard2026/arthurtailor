@@ -8,6 +8,10 @@ body = body[body.index('</helmet>') + 9:]
 body = body.replace('{{accent}}', '#C41A1A')
 body = body.replace('/_blob/7df209d1dba5395db2e829ebbb6f6a28', 'man.png').replace('/_blob/c9b33452a392a2e40ac7f7f2fdd20ac4', 'woman.png')
 assert '{{' not in body and '_blob' not in body
+import re as _re
+body = _re.sub(r'<div class="photo" data-src="([^"]+)" data-alt="([^"]*)" style="([^"]*)"></div>',
+               lambda m: f'<img src="{m.group(1)}" alt="{m.group(2)}" loading="lazy" style="{m.group(3)}; display: block; object-fit: cover">', body)
+assert 'class="photo"' not in body
 
 # working quote form (FormSubmit)
 fs = body.index('<div id="contact"')
@@ -30,7 +34,7 @@ wrap_open = body[:body.index('<!-- Header -->')]
 wrap_close = '</div>'
 inner = body[body.index('<!-- Header -->'):body.rindex('</div>')]
 
-names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Gallery + Reviews', 'FAQ', 'Visit + Contact', 'Partners', 'Footer']
+names = ['Header', 'Hero', 'Trust strip', 'Services', 'Pricing', 'How it works', 'Craft', 'FAQ', 'Visit + Contact', 'Partners', 'Footer']
 pos = [inner.index(f'<!-- {n} -->') for n in names] + [len(inner)]
 S = {n: inner[pos[i]:pos[i + 1]] for i, n in enumerate(names)}
 
@@ -95,7 +99,7 @@ layout_css = ('.layout{display:flex;flex-wrap:wrap;align-items:stretch}'
 pages = {
     'index.html': ('Home', 'Arthur Tailor — Clothing Alterations in White Bear Lake, MN',
                    'Clothing alterations in White Bear Lake, MN. Hems, suits, wedding and prom dresses, zippers and repairs. Walk-ins welcome, free fittings, most work ready within one week.',
-                   [fix(S['Hero']), S['Trust strip'], home_how, S['Gallery + Reviews'], cta]),
+                   [fix(S['Hero']), S['Trust strip'], home_how, S['Craft'], cta]),
     'services.html': ('Services', 'Services — Arthur Tailor, White Bear Lake MN',
                       'Alterations for everyday clothes, suits and formal wear, bridal and prom dresses, zippers and repairs, coats and uniforms in White Bear Lake, MN.',
                       [to_h1(S['Services']), S['How it works'], cta]),
