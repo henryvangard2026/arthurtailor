@@ -6,7 +6,7 @@ body = s[s.index('<x-dc>') + 6:s.index('</x-dc>')]
 helmet = body[body.index('<helmet>') + 8:body.index('</helmet>')]
 body = body[body.index('</helmet>') + 9:]
 body = body.replace('{{accent}}', '#C41A1A')
-body = body.replace('/_blob/7df209d1dba5395db2e829ebbb6f6a28', 'man.png').replace('/_blob/c9b33452a392a2e40ac7f7f2fdd20ac4', 'woman.png')
+body = body.replace('/_blob/7df209d1dba5395db2e829ebbb6f6a28', 'man.png').replace('/_blob/c9b33452a392a2e40ac7f7f2fdd20ac4', 'woman.png').replace('/_blob/a90cf5d143771a1ca5f053a959f15b14', 'tailor-at-work.jpg')
 assert '{{' not in body and '_blob' not in body
 import re as _re
 body = _re.sub(r'<div class="photo" data-src="([^"]+)" data-alt="([^"]*)" style="([^"]*)"></div>',
@@ -196,7 +196,7 @@ REVEALJS
 </body>
 </html>
 '''
-    for a in ['index.html','services.html','pricing.html','before-after.html','faq.html','contact.html','favicon.svg','man.png','woman.png']:
+    for a in ['index.html','services.html','pricing.html','before-after.html','faq.html','contact.html','favicon.svg','man.png','woman.png','tailor-at-work.jpg']:
         html = html.replace(f'href="{a}', f'href="/{a}').replace(f'src="{a}', f'src="/{a}')
     html = html.replace('href="/index.html#', 'href="/#').replace('href="/index.html"', 'href="/"')
     for a in ['services','pricing','before-after','faq','contact']:
