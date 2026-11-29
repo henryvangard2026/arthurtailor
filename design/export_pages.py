@@ -6,7 +6,7 @@ body = s[s.index('<x-dc>') + 6:s.index('</x-dc>')]
 helmet = body[body.index('<helmet>') + 8:body.index('</helmet>')]
 body = body[body.index('</helmet>') + 9:]
 body = body.replace('{{accent}}', '#C41A1A')
-body = body.replace('/_blob/7df209d1dba5395db2e829ebbb6f6a28', 'man.png').replace('/_blob/c9b33452a392a2e40ac7f7f2fdd20ac4', 'woman.png').replace('/_blob/07e150841883c135f48bba211a7bb842', 'tailor-at-work-2.jpg')
+body = body.replace('/_blob/7df209d1dba5395db2e829ebbb6f6a28', 'man.png').replace('/_blob/c9b33452a392a2e40ac7f7f2fdd20ac4', 'woman.png').replace('/_blob/07e150841883c135f48bba211a7bb842', 'tailor-at-work-2.jpg').replace('/_blob/dbde84dd9b8d234c9c64a521f3442ad4', 'svc-suits.jpg').replace('/_blob/b386a0ff4b20a225fc67675a7e5149cb', 'svc-bridal.jpg').replace('/_blob/dbeb2546a1e892c5c8589dcd38fcade0', 'svc-coats.jpg').replace('/_blob/b488f3408e25280d5b6d20753dbc26f6', 'svc-uniforms.jpg')
 assert '{{' not in body and '_blob' not in body
 import re as _re
 body = _re.sub(r'<div class="photo" data-src="([^"]+)" data-alt="([^"]*)" style="([^"]*)"></div>',
@@ -196,7 +196,7 @@ REVEALJS
 </body>
 </html>
 '''
-    for a in ['index.html','services.html','pricing.html','before-after.html','faq.html','contact.html','favicon.svg','man.png','woman.png','tailor-at-work-2.jpg']:
+    for a in ['index.html','services.html','pricing.html','before-after.html','faq.html','contact.html','favicon.svg','man.png','woman.png','tailor-at-work-2.jpg','svc-suits.jpg','svc-bridal.jpg','svc-coats.jpg','svc-uniforms.jpg']:
         html = html.replace(f'href="{a}', f'href="/{a}').replace(f'src="{a}', f'src="/{a}')
     html = html.replace('href="/index.html#', 'href="/#').replace('href="/index.html"', 'href="/"')
     for a in ['services','pricing','before-after','faq','contact']:
