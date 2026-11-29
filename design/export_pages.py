@@ -12,6 +12,13 @@ import re as _re
 body = _re.sub(r'<div class="photo" data-src="([^"]+)" data-alt="([^"]*)" style="([^"]*)"></div>',
                lambda m: f'<img src="{m.group(1)}" alt="{m.group(2)}" loading="lazy" style="{m.group(3)}; display: block; object-fit: cover">', body)
 assert 'class="photo"' not in body
+body = _re.sub(r'class="hero-photo" data-bg="([^"]+)" style="background: #14234F; color: #FFFFFF"',
+               lambda m: f'class="hero-photo" style="background: linear-gradient(100deg, rgba(14,24,56,0.92) 0%, rgba(20,35,79,0.80) 45%, rgba(20,35,79,0.45) 100%), url(\'{m.group(1)}\') center / cover no-repeat #14234F; color: #FFFFFF"', body)
+from urllib.parse import quote_plus as _q
+body = _re.sub(r'<div class="map" data-q="([^"]+)" style="([^"]*)"></div>',
+               lambda m: f'<iframe title="Map to Arthur Tailor" src="https://www.google.com/maps?q={_q(m.group(1))}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="{m.group(2)}; border: 0; display: block"></iframe>', body)
+body = body.replace('<header style="', '<header class="site-header" style="', 1)
+assert 'data-bg=' not in body and 'class="map"' not in body
 
 # working quote form (FormSubmit)
 fs = body.index('<div id="contact"')
@@ -92,10 +99,13 @@ aside = aside[:aside.rindex('</section>')] + '</aside>' + aside[aside.rindex('</
 layout_css = ('.layout{display:flex;flex-wrap:wrap;align-items:stretch}'
               '.main-col{flex:999 1 640px;min-width:0}'
               '.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}'
-              '.partners-inner{position:sticky;top:24px}'
+              '.partners-inner{position:sticky;top:124px}'
+              '.site-header{position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(20,35,79,0.06)}'
+              '.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}'
+              '@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}'
               '.main-col>section{padding-left:48px!important;padding-right:48px!important}'
-              '@media (max-width: 979px){.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}'
-              '@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}}')
+              '@media (max-width: 979px){.site-header{position:static}.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}'
+              '@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}.hero-photo h1{font-size:40px!important}.hero-photo>div{padding-top:64px!important;padding-bottom:72px!important}}')
 pages = {
     'index.html': ('Home', 'Arthur Tailor — Clothing Alterations in White Bear Lake, MN',
                    'Clothing alterations in White Bear Lake, MN. Hems, suits, wedding and prom dresses, zippers and repairs. Walk-ins welcome, free fittings, most work ready within one week.',
@@ -147,6 +157,7 @@ for fn, (active, title, desc, parts) in pages.items():
 <meta property="og:url" content="https://arthurtailor.com/{path}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {helmet.strip()}
+REVEALJS
 <style>html{{scroll-behavior:smooth}}*{{box-sizing:border-box}}{layout_css}</style>
 {'<script type="application/ld+json">' + ld + '</script>' if fn == 'index.html' else ''}
 </head>
@@ -161,5 +172,6 @@ for fn, (active, title, desc, parts) in pages.items():
     for a in ['services','pricing','faq','contact']:
         html = html.replace(f'href="/{a}.html', f'href="/{a}')
     assert 'href="#services"' not in html and 'href="#visit"' not in html
+    html = html.replace('REVEALJS', "<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){var els=[].slice.call(document.querySelectorAll('.main-col > section')).slice(1);if(!('IntersectionObserver' in window)){return;}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){el.classList.add('reveal');io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},2500);});</script>")
     open(os.path.join(outdir, fn), 'w').write(html)
     print(fn, len(html))

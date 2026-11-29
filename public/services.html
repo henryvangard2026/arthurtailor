@@ -20,9 +20,10 @@ a{color:#C41A1A}a:hover{color:#8E1212}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 details[open] .faq-plus{transform:rotate(45deg)}
-@media (max-width: 620px){.hero-logo{gap:12px!important;padding:8px 0!important}.hero-logo img{height:120px!important}.hero-logo .w-a{font-size:36px!important}.hero-logo .w-t{font-size:40px!important;letter-spacing:2px!important}.hero-logo .w-g{font-size:20px!important}}
+
 </style>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}.layout{display:flex;flex-wrap:wrap;align-items:stretch}.main-col{flex:999 1 640px;min-width:0}.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}.partners-inner{position:sticky;top:24px}.main-col>section{padding-left:48px!important;padding-right:48px!important}@media (max-width: 979px){.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}}</style>
+<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){var els=[].slice.call(document.querySelectorAll('.main-col > section')).slice(1);if(!('IntersectionObserver' in window)){return;}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){el.classList.add('reveal');io.observe(el);});setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},2500);});</script>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}.layout{display:flex;flex-wrap:wrap;align-items:stretch}.main-col{flex:999 1 640px;min-width:0}.partners{flex:1 1 300px;max-width:100%;background:#FFFFFA;border-left:1px solid #E3DFCC;padding:48px 28px}.partners-inner{position:sticky;top:124px}.site-header{position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(20,35,79,0.06)}.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}.main-col>section{padding-left:48px!important;padding-right:48px!important}@media (max-width: 979px){.site-header{position:static}.partners{border-left:0;border-top:1px solid #E3DFCC}.partners-inner{position:static}}@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}.hero-photo h1{font-size:40px!important}.hero-photo>div{padding-top:64px!important;padding-bottom:72px!important}}</style>
 
 </head>
 <body>
@@ -30,7 +31,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <div style="font-family: Inter, system-ui, sans-serif; color: #14234F; background: #F7F5E9; width: 100%; line-height: 1.6">
 
 <!-- Header -->
-<header style="background: #FFFFFA; border-bottom: 1px solid #E3DFCC">
+<header class="site-header" style="background: #FFFFFA; border-bottom: 1px solid #E3DFCC">
 <div style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="/" aria-label="Arthur Tailor home" style="display: flex; align-items: center; text-decoration: none; padding: 4px 0">
 <span style="display: flex; align-items: center; gap: 12px">
@@ -64,31 +65,48 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <h1 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 48px; line-height: 1.1; font-weight: 700">What we can do for you</h1>
 <p style="margin: 0; font-size: 17px; color: #4A4F63">From a quick hem to a full wedding-dress fitting, we alter the clothes you already have. Not sure if something can be fixed? Bring it in and ask.</p>
 </div>
-<img src="https://images.pexels.com/photos/4620613/pexels-photo-4620613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="A tailor adjusting the fit of a garment on a customer" loading="lazy" style="width: 100%; height: 360px; border-radius: 6px; background: #E3DFCC; display: block; object-fit: cover">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; font-weight: 700">Everyday alterations</h3>
+<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="https://images.pexels.com/photos/3852969/pexels-photo-3852969.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A woman sewing at a sewing machine" loading="lazy" style="width: 100%; height: 190px; border-radius: 6px 6px 0 0; background: #E3DFCC; display: block; object-fit: cover">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 26px; font-weight: 700">Everyday alterations</h3>
 <p style="margin: 0; color: #4A4F63">Pants and jeans hemmed, waists taken in or let out, sleeves shortened, shirts and dresses fitted.</p>
 </div>
-<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; font-weight: 700">Suits &amp; formal wear</h3>
+</div>
+<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="https://images.pexels.com/photos/4620632/pexels-photo-4620632.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A tailor fitting a garment on a dress form" loading="lazy" style="width: 100%; height: 190px; border-radius: 6px 6px 0 0; background: #E3DFCC; display: block; object-fit: cover">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 26px; font-weight: 700">Suits &amp; formal wear</h3>
 <p style="margin: 0; color: #4A4F63">Jacket sleeves and sides, trouser hems and tapering, vests and tuxedos — sharp for work, weddings and events.</p>
 </div>
-<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; font-weight: 700">Bridal &amp; prom</h3>
+</div>
+<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="https://images.pexels.com/photos/4620613/pexels-photo-4620613.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A tailor adjusting a garment on a model" loading="lazy" style="width: 100%; height: 190px; border-radius: 6px 6px 0 0; background: #E3DFCC; display: block; object-fit: cover">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 26px; font-weight: 700">Bridal &amp; prom</h3>
 <p style="margin: 0; color: #4A4F63">Wedding, bridesmaid and prom dresses: hems, bustles, straps and bodice fitting, with fittings scheduled around your date.</p>
 </div>
-<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; font-weight: 700">Repairs &amp; zippers</h3>
+</div>
+<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="https://images.pexels.com/photos/3814539/pexels-photo-3814539.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A tailor sewing at a machine in his workshop" loading="lazy" style="width: 100%; height: 190px; border-radius: 6px 6px 0 0; background: #E3DFCC; display: block; object-fit: cover">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 26px; font-weight: 700">Repairs &amp; zippers</h3>
 <p style="margin: 0; color: #4A4F63">New zippers for pants, coats and bags, buttons, torn seams, holes and patches sewn on.</p>
 </div>
-<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; font-weight: 700">Coats &amp; winter wear</h3>
+</div>
+<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="https://images.pexels.com/photos/3814588/pexels-photo-3814588.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A tailor cutting fabric at a work table" loading="lazy" style="width: 100%; height: 190px; border-radius: 6px 6px 0 0; background: #E3DFCC; display: block; object-fit: cover">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 26px; font-weight: 700">Coats &amp; winter wear</h3>
 <p style="margin: 0; color: #4A4F63">Parka and coat zippers, sleeve and hem work, lining repairs — get your winter gear ready for Minnesota.</p>
 </div>
-<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; font-weight: 700">Uniforms &amp; more</h3>
+</div>
+<div style="background: #FFFFFA; border: 1px solid #E3DFCC; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column">
+<img src="https://images.pexels.com/photos/4622416/pexels-photo-4622416.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A tailor adjusting a garment on a mannequin" loading="lazy" style="width: 100%; height: 190px; border-radius: 6px 6px 0 0; background: #E3DFCC; display: block; object-fit: cover">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 26px; font-weight: 700">Uniforms &amp; more</h3>
 <p style="margin: 0; color: #4A4F63">Work and school uniforms altered to fit. Have something else that needs adjusting? Ask us.</p>
+</div>
 </div>
 </div>
 </div>
