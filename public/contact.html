@@ -18,6 +18,7 @@
 body{margin:0;background:#F7F5E9}
 a{color:#C41A1A}a:hover{color:#8E1212}
 summary{cursor:pointer;list-style:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 summary::-webkit-details-marker{display:none}
 details[open] .faq-plus{transform:rotate(45deg)}
 
@@ -76,9 +77,9 @@ details[open] .faq-plus{transform:rotate(45deg)}
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px">
 <strong style="font-size: 17px; margin-bottom: 6px">Hours</strong>
-<div style="display: flex; justify-content: space-between; max-width: 360px; border-bottom: 1px solid #E3DFCC; padding: 6px 0"><span>Monday – Friday</span><span>10:00 am – 5:30 pm</span></div>
-<div style="display: flex; justify-content: space-between; max-width: 360px; border-bottom: 1px solid #E3DFCC; padding: 6px 0"><span>Saturday</span><span>11:00 am – 3:00 pm</span></div>
-<div style="display: flex; justify-content: space-between; max-width: 360px; padding: 6px 0"><span>Sunday</span><span>Closed</span></div>
+<div style="display: flex; justify-content: space-between; max-width: 360px; border-bottom: 1px solid #E3DFCC; padding: 6px 0"><span>Monday – Friday<span class="vh">: </span></span><span>10:00 am – 5:30 pm</span></div>
+<div style="display: flex; justify-content: space-between; max-width: 360px; border-bottom: 1px solid #E3DFCC; padding: 6px 0"><span>Saturday<span class="vh">: </span></span><span>11:00 am – 3:00 pm</span></div>
+<div style="display: flex; justify-content: space-between; max-width: 360px; padding: 6px 0"><span>Sunday<span class="vh">: </span></span><span>Closed</span></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 17px">
 <a href="tel:+19522017133" style="font-weight: 600">(952) 201-7133</a>
