@@ -135,7 +135,7 @@ layout_css = ('.layout{display:flex;flex-wrap:wrap;align-items:stretch}'
               '@media (max-width: 640px){.main-col>section{padding-left:24px!important;padding-right:24px!important}.hero-photo h1{font-size:40px!important}.hero-photo>div{padding-top:64px!important;padding-bottom:72px!important}}')
 pages = {
     'index.html': ('Home', 'Arthur Tailor — Clothing Alterations in White Bear Lake, MN',
-                   'Clothing alterations in White Bear Lake, MN. Hems, suits, wedding and prom dresses, zippers and repairs. Walk-ins welcome, free fittings, most work ready within one week.',
+                   'Clothing alterations in White Bear Lake, MN. Hems, suits, wedding and prom dresses, zippers, and repairs. Walk-ins welcome, free fittings, most work ready within one week.',
                    [fix(S['Hero']), S['Trust strip'], home_how, S['Craft'], cta]),
     'services.html': ('Services', 'Services — Arthur Tailor, White Bear Lake MN',
                       'Alterations for everyday clothes, suits and formal wear, bridal and prom dresses, zippers and repairs, coats and uniforms in White Bear Lake, MN.',
@@ -164,7 +164,7 @@ pages = {
                      [to_h1(S['Visit + Contact'])]),
 }
 ld = ('{"@context":"https://schema.org","@type":"LocalBusiness","name":"Arthur Tailor","slogan":"alter to fit",'
-      '"description":"Clothing alterations: hems, suits, wedding and prom dresses, zippers and repairs.",'
+      '"description":"Clothing alterations: hems, suits, wedding and prom dresses, zippers, and repairs.",'
       '"url":"https://arthurtailor.com","telephone":"+1-952-201-7133","email":"arthurtailorwbl@gmail.com",'
       '"address":{"@type":"PostalAddress","streetAddress":"947 Wildwood Rd","addressLocality":"White Bear Lake","addressRegion":"MN","postalCode":"55110","addressCountry":"US"},'
       '"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:30"},'
